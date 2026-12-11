@@ -1,11 +1,15 @@
 import { useFrame } from "@react-three/fiber";
-import { useControls } from "leva";
+import { button, useControls } from "leva";
 import { useRef } from "react";
 
 function GreenBox() {
-  const { position, color } = useControls({
+  const { position, color, wireframe } = useControls({
     position: { value: { x: 0, y: 0, z: 0 } },
     color: "#0fffff",
+    wireframe: false,
+    click: button(() => {
+      console.log("clicked");
+    }),
   });
   const greenBoxRef = useRef();
 
@@ -16,7 +20,7 @@ function GreenBox() {
     <>
       <mesh ref={greenBoxRef} position={[position.x, position.y, position.z]}>
         <boxGeometry />
-        <meshBasicMaterial color={color} />
+        <meshBasicMaterial color={color} wireframe={wireframe} />
       </mesh>
     </>
   );
