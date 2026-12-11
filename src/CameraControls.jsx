@@ -603,6 +603,11 @@ export default function CameraControls() {
       rotateSpeed={rotateSpeed}
       panSpeed={panSpeed}
       screenSpacePanning={true}
+      mouseButtons={{
+        LEFT: THREE.MOUSE.ROTATE,
+        MIDDLE: THREE.MOUSE.DOLLY,
+        RIGHT: THREE.MOUSE.PAN,
+      }}
       onChange={handleOrbitChange}
     />
   );
