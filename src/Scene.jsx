@@ -9,6 +9,7 @@ import YellowBox from "./YellowBox";
 import LowPolyBicycle from "./Low_poly_bicycle";
 import CameraControls from "./CameraControls";
 import GreenBox from "./GreenBox";
+import Cube from "./components/Cube";
 
 function Scene() {
   const cubeRef = useRef();
@@ -70,8 +71,9 @@ function Scene() {
       {/* =========================
           Green Box
       ========================= */}
+      <Cube />
 
-      <GreenBox />
+      {/* <GreenBox /> */}
 
       {/* =========================
           Suspense & 3D Models
