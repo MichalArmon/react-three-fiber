@@ -15,13 +15,27 @@ export default function Cube(props) {
   });
 
   const meshes = useMemo(() => {
-    return Object.values(nodes)
-      .filter((node) => node.isMesh)
-      .map((node) => ({
-        name: node.name,
-        geometry: node.geometry,
-        material: node.material.clone(),
-      }));
+    // הפיכת האובייקט למערך
+    return (
+      Object.values(nodes)
+
+        // סינון: השארת משטחים בלבד
+        .filter((node) => node.isMesh)
+
+        // יצירת מערך חדש של אובייקטים
+        .map((node) => ({
+          // שם האובייקט
+          name: node.name,
+
+          // הגיאומטריה המקורית
+          geometry: node.geometry,
+
+          // עותק עצמאי של החומר המקורי
+          material: node.material.clone(),
+        }))
+    );
+
+    // חישוב מחדש כאשר nodes משתנה
   }, [nodes]);
 
   const edges = useMemo(() => {
