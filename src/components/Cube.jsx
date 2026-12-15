@@ -4,6 +4,15 @@ import { useControls } from "leva";
 
 export default function Cube(props) {
   const { nodes } = useGLTF("/models/Cube.glb");
+  console.table(
+    Object.values(nodes).map((node) => ({
+      name: node.name,
+      type: node.type,
+      isMesh: !!node.isMesh,
+      isLine: !!node.isLine,
+      isPoints: !!node.isPoints,
+    })),
+  );
 
   const { progress } = useControls("Transformation", {
     progress: {
@@ -13,6 +22,11 @@ export default function Cube(props) {
       step: 0.01,
     },
   });
+  const meshOpacity = Math.max(0, 1 - progress * 2);
+
+  const edgeOpacity = 1 - Math.abs(progress * 2 - 1);
+
+  const vertexOpacity = Math.max(0, progress * 2 - 1);
 
   const meshes = useMemo(() => {
     // הפיכת האובייקט למערך
@@ -48,33 +62,60 @@ export default function Cube(props) {
       }));
   }, [nodes]);
 
+  const vertices = useMemo(() => {
+    return Object.values(nodes)
+      .filter((node) => node.isPoints)
+      .map((node) => ({
+        name: node.name,
+        geometry: node.geometry,
+        material: node.material.clone(),
+      }));
+  }, [nodes]);
+  console.log(vertices[0]?.geometry.attributes.position.count);
+
   return (
     <group {...props} dispose={null}>
       {/* Meshes */}
-      <group visible={progress < 1}>
+      <group visible={meshOpacity > 0}>
         {meshes.map((mesh) => (
           <mesh
             key={mesh.name}
             geometry={mesh.geometry}
             material={mesh.material}
             material-transparent={true}
-            material-opacity={1 - progress}
-            material-depthWrite={progress === 0}
+            material-opacity={meshOpacity}
+            material-depthWrite={meshOpacity === 1}
           />
         ))}
       </group>
 
       {/* Edges */}
-      <group visible={progress > 0}>
+      <group visible={edgeOpacity > 0}>
         {edges.map((edge) => (
           <line
             key={edge.name}
             geometry={edge.geometry}
             material={edge.material}
             material-transparent={true}
-            material-opacity={progress}
+            material-opacity={edgeOpacity}
             material-depthWrite={false}
           />
+        ))}
+      </group>
+
+      {/* Vertices */}
+      <group visible={vertexOpacity > 0}>
+        {vertices.map((vertex) => (
+          <points key={vertex.name} geometry={vertex.geometry}>
+            <pointsMaterial
+              color="#ad72e6"
+              size={0.08}
+              sizeAttenuation={true}
+              transparent={true}
+              opacity={vertexOpacity}
+              depthWrite={false}
+            />
+          </points>
         ))}
       </group>
     </group>
