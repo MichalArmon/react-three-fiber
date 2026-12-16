@@ -1,18 +1,19 @@
 import { useMemo } from "react";
-import { useGLTF } from "@react-three/drei";
+import { useGLTF, useTexture, CubicBezierLine } from "@react-three/drei";
 import { useControls } from "leva";
 
 export default function Cube(props) {
   const { nodes } = useGLTF("/models/Cube.glb");
-  console.table(
-    Object.values(nodes).map((node) => ({
-      name: node.name,
-      type: node.type,
-      isMesh: !!node.isMesh,
-      isLine: !!node.isLine,
-      isPoints: !!node.isPoints,
-    })),
-  );
+  // console.table(
+  //   Object.values(nodes).map((node) => ({
+  //     name: node.name,
+  //     type: node.type,
+  //     isMesh: !!node.isMesh,
+  //     isLine: !!node.isLine,
+  //     isPoints: !!node.isPoints,
+  //   })),
+  // );
+  const nodeTexture = useTexture("/textures/node.png");
 
   const { progress } = useControls("Transformation", {
     progress: {
@@ -27,6 +28,7 @@ export default function Cube(props) {
   const edgeOpacity = 1 - Math.abs(progress * 2 - 1);
 
   const vertexOpacity = Math.max(0, progress * 2 - 1);
+  const curvature = vertexOpacity * 0.5;
 
   const meshes = useMemo(() => {
     // הפיכת האובייקט למערך
@@ -55,13 +57,25 @@ export default function Cube(props) {
   const edges = useMemo(() => {
     return Object.values(nodes)
       .filter((node) => node.isLine)
-      .map((node) => ({
-        name: node.name,
-        geometry: node.geometry,
-        material: node.material.clone(),
-      }));
-  }, [nodes]);
+      .map((node) => {
+        const position = node.geometry.attributes.position;
 
+        return {
+          name: node.name,
+          geometry: node.geometry,
+          material: node.material.clone(),
+
+          start: [position.getX(0), position.getY(0), position.getZ(0)],
+
+          end: [
+            position.getX(position.count - 1),
+            position.getY(position.count - 1),
+            position.getZ(position.count - 1),
+          ],
+        };
+      });
+  }, [nodes]);
+  console.log(edges);
   const vertices = useMemo(() => {
     return Object.values(nodes)
       .filter((node) => node.isPoints)
@@ -71,7 +85,7 @@ export default function Cube(props) {
         material: node.material.clone(),
       }));
   }, [nodes]);
-  console.log(vertices[0]?.geometry.attributes.position.count);
+  // console.log(vertices[0]?.geometry.attributes.position.count);
 
   return (
     <group {...props} dispose={null}>
@@ -103,15 +117,41 @@ export default function Cube(props) {
         ))}
       </group>
 
+      {/* Bezier Edges */}
+      <group visible={vertexOpacity > 0}>
+        {edges.map((edge) => (
+          <CubicBezierLine
+            key={edge.name}
+            start={edge.start}
+            end={edge.end}
+            midA={[
+              edge.start[0],
+              edge.start[1] + curvature,
+              edge.start[2] + curvature,
+            ]}
+            midB={[
+              edge.end[0],
+              edge.end[1] + curvature,
+              edge.end[2] + curvature,
+            ]}
+            color="white"
+            lineWidth={2}
+            transparent
+            opacity={vertexOpacity}
+            depthWrite={false}
+          />
+        ))}
+      </group>
+
       {/* Vertices */}
       <group visible={vertexOpacity > 0}>
         {vertices.map((vertex) => (
           <points key={vertex.name} geometry={vertex.geometry}>
             <pointsMaterial
-              color="#ad72e6"
-              size={0.08}
-              sizeAttenuation={true}
-              transparent={true}
+              map={nodeTexture}
+              size={0.15}
+              color="white"
+              transparent
               opacity={vertexOpacity}
               depthWrite={false}
             />

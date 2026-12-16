@@ -10,6 +10,7 @@ import LowPolyBicycle from "./Low_poly_bicycle";
 import CameraControls from "./CameraControls";
 import GreenBox from "./GreenBox";
 import Cube from "./components/Cube";
+import Bezier from "./components/Bezier";
 
 function Scene() {
   const cubeRef = useRef();
@@ -47,9 +48,7 @@ function Scene() {
       {/* =========================
           Camera Controls
       ========================= */}
-
       {/* <CameraControls /> */}
-
       <OrbitControls
         enablePan={true}
         enableRotate={true}
@@ -61,24 +60,19 @@ function Scene() {
           RIGHT: THREE.MOUSE.PAN,
         }}
       />
-
       {/* =========================
           Lighting
       ========================= */}
-
       <ambientLight intensity={1} />
-
       {/* =========================
           Green Box
       ========================= */}
       <Cube />
-
+      {/* <Bezier /> */}
       {/* <GreenBox /> */}
-
       {/* =========================
           Suspense & 3D Models
       ========================= */}
-
       {/*
       <Suspense
         fallback={
@@ -92,40 +86,32 @@ function Scene() {
         <LowPolyBicycle />
       </Suspense>
       */}
-
       {/* =========================
           Custom Geometry
       ========================= */}
-
       {/* <Custom /> */}
-
       {/* =========================
           Purple Cube
       ========================= */}
-
       {/*
       <mesh ref={cubeRef} position-x={2}>
         <boxGeometry />
         <meshBasicMaterial color="#7A00CA" />
       </mesh>
       */}
-
       {/* =========================
           Textured Cube
       ========================= */}
-
       {/*
       <mesh ref={cubeRef}>
         <boxGeometry />
         <meshBasicMaterial map={texture} />
       </mesh>
       */}
-
       {/* =========================
           Particles
       ========================= */}
-
-      <Particles />
+      {/* <Particles /> */}
     </>
   );
 }
