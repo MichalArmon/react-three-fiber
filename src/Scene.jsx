@@ -11,6 +11,7 @@ import CameraControls from "./CameraControls";
 import GreenBox from "./GreenBox";
 import Cube from "./components/Cube";
 import Bezier from "./components/Bezier";
+import Terraflow from "./components/Terraflow";
 
 function Scene() {
   const cubeRef = useRef();
@@ -67,7 +68,8 @@ function Scene() {
       {/* =========================
           Green Box
       ========================= */}
-      <Cube />
+      <Terraflow />
+      {/* <Cube /> */}
       {/* <Bezier /> */}
       {/* <GreenBox /> */}
       {/* =========================
