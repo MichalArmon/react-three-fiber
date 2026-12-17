@@ -12,6 +12,7 @@ import GreenBox from "./GreenBox";
 import Cube from "./components/Cube";
 import Bezier from "./components/Bezier";
 import Terraflow from "./components/Terraflow";
+import TerraflowNew from "./components/TerraflowNew";
 
 function Scene() {
   const cubeRef = useRef();
@@ -68,7 +69,8 @@ function Scene() {
       {/* =========================
           Green Box
       ========================= */}
-      <Terraflow />
+      <TerraflowNew />
+      {/* <Terraflow /> */}
       {/* <Cube /> */}
       {/* <Bezier /> */}
       {/* <GreenBox /> */}
